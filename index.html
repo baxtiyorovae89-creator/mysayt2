@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayohatga kirish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="landscape" aria-label="Tog' va ko'l manzarasi">
+            <div class="brand">
+                <span class="brand-mark">V</span>
+                <span>Voyage</span>
+            </div>
+            <div class="quote">
+                <p class="quote-line">Dunyoni kashf eting</p>
+                <p>Har bir safar yangi hikoya boshlaydi.</p>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <form class="login-card" id="loginForm">
+                <div class="form-heading">
+                    <span class="welcome-icon">✦</span>
+                    <h1>Xush kelibsiz</h1>
+                    <p>Sayohat hisobingizga kiring</p>
+                </div>
+
+                <div class="field">
+                    <label for="firstName">Ism</label>
+                    <input id="firstName" name="firstName" type="text" minlength="5"
+                           pattern="[A-Za-zÀ-ÖØ-öø-ÿ'ʻʼ\-]{5,}" autocomplete="given-name"
+                           placeholder="Kamida 5 harf" required>
+                </div>
+
+                <div class="field">
+                    <label for="lastName">Familiya</label>
+                    <input id="lastName" name="lastName" type="text" minlength="5"
+                           pattern="[A-Za-zÀ-ÖØ-öø-ÿ'ʻʼ\-]{5,}" autocomplete="family-name"
+                           placeholder="Kamida 5 harf" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Elektron pochta</label>
+                    <input id="email" name="email" type="email" autocomplete="email"
+                           placeholder="name@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Parol</label>
+                    <div class="password-wrap">
+                        <input id="password" name="password" type="password"
+                               autocomplete="current-password" placeholder="Parolingiz" required>
+                        <button class="show-password" type="button" aria-label="Parolni ko'rsatish"
+                                aria-pressed="false">Ko'rsatish</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        <span>Eslab qolish</span>
+                    </label>
+                    <a href="#">Parolni unutdingizmi?</a>
+                </div>
+
+                <button class="submit-button" type="submit">Kirish</button>
+                <p class="message" id="formMessage" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const password = document.getElementById("password");
+        const showPassword = document.querySelector(".show-password");
+        const message = document.getElementById("formMessage");
+
+        showPassword.addEventListener("click", () => {
+            const visible = password.type === "text";
+            password.type = visible ? "password" : "text";
+            showPassword.textContent = visible ? "Ko'rsatish" : "Yashirish";
+            showPassword.setAttribute("aria-pressed", String(!visible));
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            message.textContent = "Xush kelibsiz, " + document.getElementById("firstName").value + "!";
+            form.classList.add("submitted");
+        });
+    </script>
+</body>
+</html>
